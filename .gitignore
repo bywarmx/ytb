@@ -1,0 +1,6 @@
+jobs/*
+!jobs/.gitkeep
+downloads/*
+!downloads/.htaccess
+.DS_Store
+Thumbs.db

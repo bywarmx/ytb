@@ -1,0 +1,5 @@
+Options -Indexes
+AddType video/mp4 .mp4
+AddType audio/mpeg .mp3
+Header set Cache-Control "no-cache, no-store, must-revalidate"
+Header set X-Content-Type-Options "nosniff"
