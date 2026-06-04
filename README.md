@@ -170,28 +170,32 @@ Contenido actual:
 
 Esto borra archivos con mas de 360 minutos, equivalente a 6 horas.
 
-## Instalación Automática (Recomendado)
+## Instalación desde GitHub
 
 El proyecto cuenta con un script de instalación interactivo (`install.sh`) que automatiza todo el proceso: instalación de dependencias, descarga del motor `yt-dlp` actualizado, configuración de permisos, seguridad web y tareas Cron de limpieza.
 
 Para instalar automáticamente en cualquier PC con Linux (Debian/Ubuntu/Zorin o compatible):
 
-1. Abre una terminal y ve al directorio donde tienes los archivos descargados:
-   ```bash
-   cd ytb
-   ```
-2. Dale permisos de ejecución al instalador (si no los tiene):
-   ```bash
-   chmod +x install.sh
-   ```
-3. Ejecuta el script con privilegios de administrador:
-   ```bash
-   sudo ./install.sh
-   ```
-4. Responde a las breves preguntas en la pantalla:
-   * **Ruta web:** Dónde se ubicarán los archivos públicos (por defecto `/var/www/html/ytb`).
-   * **Seguridad:** Elige si quieres proteger la web con contraseña o dejarla pública.
-   * **VirtualHost:** Decide si quieres que cree la plantilla de Apache para tu subdominio o IP local de forma automática.
+```bash
+sudo apt update
+sudo apt install -y git
+git clone https://github.com/bywarmx/ytb.git
+cd ytb
+chmod +x install.sh
+sudo ./install.sh
+```
+
+El repo del instalador es:
+
+```text
+https://github.com/bywarmx/ytb.git
+```
+
+Responde a las breves preguntas en la pantalla:
+
+- **Ruta web:** Dónde se ubicarán los archivos públicos (por defecto `/var/www/html/ytb`).
+- **Seguridad:** Elige si quieres proteger la web con contraseña o dejarla pública.
+- **VirtualHost:** Decide si quieres que cree la plantilla de Apache para tu subdominio o IP local de forma automática.
 
 Al finalizar, el script habrá dejado todo configurado, activado el cron y reiniciado el servidor web.
 
@@ -333,5 +337,4 @@ Acciones disponibles:
 - Eliminar seleccionados: borra del disco los archivos marcados.
 
 La seleccion masiva usa validacion CSRF y solo acepta archivos existentes dentro de `/var/www/html/ytb/downloads`. No procesa rutas externas ni archivos ocultos.
-
 
